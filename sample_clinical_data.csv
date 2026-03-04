@@ -1,0 +1,51 @@
+patient_id,treatment_group,adverse_event,outcome,enrollment_date
+P001,Treatment A,Headache,Improved,2023-01-15
+P002,Treatment A,None,Improved,2023-01-16
+P003,Placebo,Nausea,Stable,2023-01-17
+P004,Treatment B,Dizziness,Improved,2023-01-18
+P005,Placebo,None,Worsened,2023-01-19
+P006,Treatment A,Headache,Improved,2023-01-20
+P007,Treatment B,Fatigue,Improved,2023-01-21
+P008,Placebo,None,Stable,2023-01-22
+P009,Treatment A,Nausea,Improved,2023-01-23
+P010,Treatment B,None,Improved,2023-01-24
+P011,Placebo,Headache,Stable,2023-01-25
+P012,Treatment A,None,Improved,2023-01-26
+P013,Treatment B,Dizziness,Improved,2023-01-27
+P014,Placebo,None,Stable,2023-01-28
+P015,Treatment A,Fatigue,Improved,2023-01-29
+P016,Treatment B,None,Improved,2023-01-30
+P017,Placebo,Nausea,Worsened,2023-01-31
+P018,Treatment A,None,Improved,2023-02-01
+P019,Treatment B,Headache,Improved,2023-02-02
+P020,Placebo,None,Stable,2023-02-03
+P021,Treatment A,None,Improved,2023-02-04
+P022,Treatment B,Fatigue,Improved,2023-02-05
+P023,Placebo,Dizziness,Stable,2023-02-06
+P024,Treatment A,None,Improved,2023-02-07
+P025,Treatment B,None,Improved,2023-02-08
+P026,Placebo,None,Stable,2023-02-09
+P027,Treatment A,Headache,Improved,2023-02-10
+P028,Treatment B,None,Improved,2023-02-11
+P029,Placebo,Nausea,Stable,2023-02-12
+P030,Treatment A,None,Improved,2023-02-13
+P031,Treatment B,Fatigue,Improved,2023-02-14
+P032,Placebo,None,Stable,2023-02-15
+P033,Treatment A,None,Improved,2023-02-16
+P034,Treatment B,Dizziness,Improved,2023-02-17
+P035,Placebo,None,Worsened,2023-02-18
+P036,Treatment A,Headache,Improved,2023-02-19
+P037,Treatment B,None,Improved,2023-02-20
+P038,Placebo,None,Stable,2023-02-21
+P039,Treatment A,None,Improved,2023-02-22
+P040,Treatment B,Nausea,Improved,2023-02-23
+P041,Placebo,Fatigue,Stable,2023-02-24
+P042,Treatment A,None,Improved,2023-02-25
+P043,Treatment B,None,Improved,2023-02-26
+P044,Placebo,None,Stable,2023-02-27
+P045,Treatment A,Headache,Improved,2023-02-28
+P046,Treatment B,None,Improved,2023-03-01
+P047,Placebo,Dizziness,Stable,2023-03-02
+P048,Treatment A,None,Improved,2023-03-03
+P049,Treatment B,None,Improved,2023-03-04
+P050,Placebo,None,Stable,2023-03-05
