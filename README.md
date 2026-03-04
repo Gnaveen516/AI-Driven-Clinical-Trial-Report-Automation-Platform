@@ -1,5 +1,8 @@
 # Clinical Trial Report Automation Platform
 
+<img width="960" height="463" alt="image" src="https://github.com/user-attachments/assets/929e8656-a86c-4206-83dc-ece4e0d31e24" />
+
+
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.109.0-009688.svg)](https://fastapi.tiangolo.com)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
