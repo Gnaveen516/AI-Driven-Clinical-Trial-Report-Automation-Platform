@@ -72,8 +72,8 @@ async def startup_event():
     logger.info(f"API documentation available at: /docs")
     
     # Validate critical configuration
-    if not settings.OPENAI_API_KEY:
-        logger.warning("OPENAI_API_KEY not configured - LLM features will be unavailable")
+    if not settings.GROQ_API_KEY and not settings.LLM_MODEL.startswith(("mock", "ollama")):
+        logger.warning("GROQ_API_KEY not configured - LLM features will be unavailable")
 
 
 @app.on_event("shutdown")

@@ -67,9 +67,12 @@ def get_llm_service(settings: Settings = Depends(get_settings)) -> LLMService:
             logger.info(f"Using Local LLM Service: {model_name}")
             return LocalLLMService(model=model_name)
         
-        # Use OpenAI (requires API key)
+        # Use OpenAI (fallback, requires API key)
+        if not settings.GROQ_API_KEY:
+            raise LLMServiceError("GROQ_API_KEY not configured. Please set it in .env file")
+        
         return LLMService(
-            api_key=settings.OPENAI_API_KEY,
+            api_key=settings.GROQ_API_KEY,
             model=settings.LLM_MODEL,
             temperature=settings.LLM_TEMPERATURE,
             max_tokens=settings.LLM_MAX_TOKENS

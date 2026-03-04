@@ -56,7 +56,7 @@ This platform automates the end-to-end clinical trial reporting workflow:
 │                        SERVICE LAYER (Business Logic)                │
 │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │
 │  │ DataAnalysis     │  │   LLM Service    │  │  Report Service  │  │
-│  │   Service        │  │   (OpenAI)       │  │  (DOCX/PDF)      │  │
+│  │   Service        │  │   (Groq/LLM)     │  │  (DOCX/PDF)      │  │
 │  │                  │  │                  │  │                  │  │
 │  │ • Enrollment     │  │ • Study Overview │  │ • DOCX Export    │  │
 │  │ • Adverse Events │  │ • Population     │  │ • PDF Export     │  │
@@ -82,7 +82,7 @@ This platform automates the end-to-end clinical trial reporting workflow:
 ┌──────────────────────────┐      ┌──────────────────────────────────┐
 │   FILE SYSTEM STORAGE    │      │      EXTERNAL SERVICES           │
 │                          │      │                                  │
-│  • data/uploads/         │      │  • OpenAI GPT-4 API             │
+│  • data/uploads/         │      │  • Groq API (Free LLM)          │
 │  • data/reports/         │      │  • LLM Content Generation       │
 └──────────────────────────┘      └──────────────────────────────────┘
 
@@ -123,7 +123,7 @@ This platform automates the end-to-end clinical trial reporting workflow:
 ┌───────────────────────────────────────────────────────────┐
 │  INFRASTRUCTURE LAYER                                    │
 │  • File System (data/uploads, data/reports)             │
-│  • External APIs (OpenAI)                               │
+│  • External APIs (Groq/LLM)                             │
 │  • Environment Variables (.env)                         │
 └───────────────────────────────────────────────────────────┘
 ```
@@ -135,7 +135,7 @@ This platform automates the end-to-end clinical trial reporting workflow:
 | **API Framework** | FastAPI | High-performance async REST API |
 | **Data Processing** | Pandas | Clinical trial dataset analysis |
 | **Validation** | Pydantic | Request/response schema validation |
-| **AI/LLM** | OpenAI GPT-4 | Regulatory-style content generation |
+| **AI/LLM** | Groq (Free) / OpenAI | Regulatory-style content generation |
 | **Report Generation** | python-docx, ReportLab | DOCX and PDF export |
 | **Containerization** | Docker | Production deployment |
 | **CI/CD** | GitHub Actions | Automated testing and deployment |
@@ -243,7 +243,7 @@ pip install -r requirements.txt
 
 # Configure environment
 cp .env.example .env
-# Edit .env and add your OPENAI_API_KEY
+# Edit .env and add your GROQ_API_KEY
 
 # Run application
 python -m app.main
@@ -404,7 +404,7 @@ The platform includes comprehensive tests for:
 
 ### Production Deployment Checklist
 
-- [ ] Store `OPENAI_API_KEY` in secure secrets management (AWS Secrets Manager, HashiCorp Vault)
+- [ ] Store `GROQ_API_KEY` in secure secrets management (AWS Secrets Manager, HashiCorp Vault)
 - [ ] Enable HTTPS/TLS for API endpoints
 - [ ] Implement authentication (OAuth2, JWT)
 - [ ] Configure rate limiting
@@ -503,8 +503,8 @@ clinical-trial-automation/
 
 ## 🙏 Acknowledgments
 
-- OpenAI for GPT-4 API enabling AI-powered medical writing
-- Groq for free, fast LLM inference
+- Groq for free, fast LLM inference enabling AI-powered medical writing
+- OpenAI for alternative GPT API option
 - FastAPI community for excellent async framework
 - Clinical research professionals who provided domain expertise
 

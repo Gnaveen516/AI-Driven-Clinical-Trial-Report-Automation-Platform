@@ -22,8 +22,8 @@ class Settings(BaseSettings):
     PORT: int = 8000
     
     # LLM Configuration
-    OPENAI_API_KEY: Optional[str] = None
-    LLM_MODEL: str = "gpt-4"
+    GROQ_API_KEY: Optional[str] = None
+    LLM_MODEL: str = "groq:llama3-70b-8192"
     LLM_TEMPERATURE: float = 0.3
     LLM_MAX_TOKENS: int = 2000
     
