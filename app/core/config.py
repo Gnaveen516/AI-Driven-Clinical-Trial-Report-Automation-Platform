@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     
     # LLM Configuration
     GROQ_API_KEY: Optional[str] = None
-    LLM_MODEL: str = "groq:llama3-70b-8192"
+    LLM_MODEL: str = "groq:llama-3.3-70b-versatile"
     LLM_TEMPERATURE: float = 0.3
     LLM_MAX_TOKENS: int = 2000
     

@@ -19,10 +19,10 @@ class GroqLLMService:
     Setup:
     1. Get free API key: https://console.groq.com
     2. Set GROQ_API_KEY in .env
-    3. Set LLM_MODEL=groq:llama3-70b
+    3. Set LLM_MODEL=groq:llama-3.3-70b-versatile
     """
     
-    def __init__(self, api_key: str, model: str = "llama3-70b-8192", temperature: float = 0.3, max_tokens: int = 2000):
+    def __init__(self, api_key: str, model: str = "llama-3.3-70b-versatile", temperature: float = 0.3, max_tokens: int = 2000):
         if not api_key:
             raise LLMServiceError("GROQ_API_KEY must be configured")
         
@@ -77,24 +77,36 @@ Write a 100-word formal summary."""
     
     def _generate_safety_analysis(self, analysis: Dict[str, Any]) -> str:
         ae_summary = ', '.join([f'{k} (n={v})' for k, v in list(analysis['adverse_events'].items())[:10]])
+        total_patients = analysis['total_patients']
+        patients_with_ae = sum(analysis['adverse_events'].values())
+        patients_no_ae = total_patients - patients_with_ae
         
         prompt = f"""Generate a Safety Analysis for a clinical trial report.
 
-Adverse Events: {ae_summary}
+Total Patients: {total_patients}
+Patients with adverse events: {patients_with_ae} ({patients_with_ae/total_patients*100:.1f}%)
+Patients with no adverse events: {patients_no_ae} ({patients_no_ae/total_patients*100:.1f}%)
+Adverse Event Types: {ae_summary}
 Outcomes: {', '.join([f'{k}: {v}' for k, v in analysis['outcomes'].items()])}
 
-Write a 150-word safety summary following ICH E2A guidelines."""
+Write a 150-word safety summary following ICH E2A guidelines. Include the fact that {patients_no_ae} patients had no adverse events."""
 
         return self._call_llm(prompt)
     
     def _generate_key_observations(self, analysis: Dict[str, Any]) -> str:
+        total_patients = analysis['total_patients']
+        patients_with_ae = sum(analysis['adverse_events'].values())
+        ae_types = len(analysis['adverse_events'])
+        
         prompt = f"""Generate Key Observations for a clinical trial report.
 
-Patients: {analysis['total_patients']}
+Total Patients: {total_patients}
 Treatment Arms: {len(analysis['treatment_groups'])}
-Adverse Events: {len(analysis['adverse_events'])}
+Patients with adverse events: {patients_with_ae}
+Types of adverse events: {ae_types}
+Patients with no adverse events: {total_patients - patients_with_ae}
 
-Write a 100-word observations summary."""
+Write a 100-word observations summary. Mention that {ae_types} types of adverse events were observed in {patients_with_ae} patients."""
 
         return self._call_llm(prompt)
     

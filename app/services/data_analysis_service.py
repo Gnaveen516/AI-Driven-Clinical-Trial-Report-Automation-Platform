@@ -61,7 +61,7 @@ class DataAnalysisService:
         """
         # Filter out null/none values
         ae_series = df['adverse_event'].dropna()
-        ae_series = ae_series[ae_series.str.lower() != 'none']
+        ae_series = ae_series[ae_series != 'None']
         
         if ae_series.empty:
             return {"No adverse events reported": 0}
@@ -80,11 +80,18 @@ class DataAnalysisService:
     def _analyze_missing_data(self, df: pd.DataFrame) -> Dict[str, int]:
         """
         Identify missing data across columns.
+        Note: 'None' values in adverse_event are valid (no adverse events)
         
         Returns:
             Dictionary mapping column name to missing value count
         """
         missing = df.isnull().sum()
+        # Don't count 'None' as missing for adverse_event column
+        if 'adverse_event' in df.columns:
+            none_count = (df['adverse_event'] == 'None').sum()
+            if none_count > 0:
+                missing['adverse_event'] = missing['adverse_event'] - none_count
+        
         return {col: int(count) for col, count in missing.items() if count > 0}
     
     def _analyze_enrollment_period(self, df: pd.DataFrame) -> Dict[str, str]:

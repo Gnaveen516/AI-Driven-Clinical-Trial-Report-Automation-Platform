@@ -3,8 +3,10 @@ Main FastAPI application for Clinical Trial Report Automation Platform.
 """
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
 
 from app.core.config import get_settings
 from app.core.logging_config import setup_logging, get_logger
@@ -24,6 +26,9 @@ app = FastAPI(
     docs_url="/docs",
     redoc_url="/redoc"
 )
+
+# Templates
+templates = Jinja2Templates(directory="templates")
 
 # CORS middleware
 app.add_middleware(
@@ -94,8 +99,35 @@ async def root():
         "service": settings.APP_NAME,
         "version": settings.APP_VERSION,
         "status": "operational",
-        "documentation": "/docs"
+        "documentation": "/docs",
+        "dashboard": "/dashboard"
     }
+
+
+@app.get("/dashboard", response_class=HTMLResponse)
+async def dashboard(request: Request):
+    """
+    Data visualization dashboard.
+    """
+    # Load sample data for demo
+    try:
+        import pandas as pd
+        from app.services.data_analysis_service import DataAnalysisService
+        
+        # Load sample data
+        df = pd.read_csv("sample_clinical_data.csv")
+        analysis_service = DataAnalysisService()
+        analysis = analysis_service.analyze_dataset(df)
+        
+        return templates.TemplateResponse(
+            "dashboard.html", 
+            {"request": request, "analysis": analysis}
+        )
+    except Exception as e:
+        return templates.TemplateResponse(
+            "dashboard.html", 
+            {"request": request, "analysis": None}
+        )
 
 
 if __name__ == "__main__":

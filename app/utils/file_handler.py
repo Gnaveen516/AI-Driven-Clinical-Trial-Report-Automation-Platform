@@ -73,7 +73,7 @@ class FileHandler:
                 f.write(content)
             logger.info(f"File saved: {dataset_id}")
             
-            df = pd.read_csv(file_path)
+            df = pd.read_csv(file_path, keep_default_na=False)
             self._validate_dataset(df)
             logger.info(f"Dataset validated: {dataset_id}, rows={len(df)}")
             return dataset_id, df
@@ -121,7 +121,7 @@ class FileHandler:
             raise DatasetNotFoundError(f"Dataset not found: {dataset_id}")
         
         logger.info(f"Loading dataset: {dataset_id}")
-        return pd.read_csv(file_path)
+        return pd.read_csv(file_path, keep_default_na=False)
     
     def save_report(self, report_id: str, content: bytes, format: str) -> Path:
         """
